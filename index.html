@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISLF 2025 Photobooth</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="islf-optimized">
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="https://res.cloudinary.com/dvjc0ga0r/image/upload/v1758779433/ISLF_TEXT_LOGO_uzk8tv.png" alt="ISLF 2025" class="logo-image">
+            </div>
+            <button id="adminToggle" class="admin-btn">
+                <i class="fas fa-cog"></i> Admin
+            </button>
+        </div>
+    </header>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel hidden">
+        <div class="admin-content">
+            <div class="admin-header">
+                <h2><i class="fas fa-images"></i> Slideshow Manager</h2>
+                <button id="closeAdmin" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="admin-body">
+                <div class="add-image-section">
+                    <h3>Add New Media</h3>
+                    <div class="input-group">
+                        <input type="url" id="imageUrl" placeholder="Enter Image or Video URL (Cloudinary, Imgur, etc.)..." class="url-input">
+                        <select id="mediaType" class="media-type-select">
+                            <option value="image">Image</option>
+                            <option value="video">Video</option>
+                        </select>
+                        <input type="number" id="imageDuration" placeholder="Duration (seconds)" min="1" value="5" class="duration-input">
+                        <button id="addImage" class="add-btn">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+                <div class="image-list-section">
+                    <h3>Current Media</h3>
+                    <div id="imageList" class="image-list">
+                        <!-- Dynamic content will be added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Left Section: Camera & Gallery -->
+        <div class="left-section">
+            <!-- Camera Section -->
+            <div class="camera-section">
+                <div class="camera-container">
+                    <video id="cameraPreview" autoplay muted playsinline></video>
+                    <canvas id="captureCanvas" style="display: none;"></canvas>
+                    <div class="camera-overlay">
+                        <button id="captureBtn" class="capture-btn">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                        <div class="photo-counter">
+                            Photos: <span id="photoCount">0</span>
+                        </div>
+                        <button id="mirrorToggle" class="mirror-toggle" title="Toggle camera mirror">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <div class="timer-controls">
+                            <button id="timer3" class="timer-btn" title="3 second timer">3s</button>
+                            <button id="timer5" class="timer-btn" title="5 second timer">5s</button>
+                            <button id="timerOff" class="timer-btn active" title="No timer">OFF</button>
+                        </div>
+                    </div>
+                    <div id="cameraStatus" class="camera-status">
+                        <i class="fas fa-video-slash"></i>
+                        <p>Camera not accessible</p>
+                        <button id="enableCamera" class="enable-camera-btn">Enable Camera</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo Gallery Section -->
+            <div class="gallery-section">
+                <h3><i class="fas fa-images"></i> Your Photos</h3>
+                <div id="photoGallery" class="photo-gallery">
+                    <!-- Dynamic photo thumbnails will be added here -->
+                </div>
+                <div class="gallery-actions">
+                    <button id="clearGallery" class="clear-btn">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Section: Slideshow -->
+        <div class="right-section">
+            <div class="slideshow-container">
+                <div id="slideshow" class="slideshow">
+                    <div class="slide active">
+                        <div class="placeholder-slide">
+                            <img src="https://res.cloudinary.com/dvjc0ga0r/image/upload/v1758779433/ISLF_TEXT_LOGO_uzk8tv.png" alt="ISLF 2025" class="placeholder-logo">
+                            <h3>Welcome to ISLF 2025 Photobooth</h3>
+                            <p>Content loading...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slideshow-controls">
+                    <button id="prevSlide" class="slide-btn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="slide-indicators" id="slideIndicators">
+                        <div class="indicator active"></div>
+                    </div>
+                    <button id="nextSlide" class="slide-btn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Photo Preview Modal -->
+    <div id="photoModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Photo Preview</h3>
+                <button id="closeModal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <img id="modalImage" src="" alt="Photo Preview">
+            </div>
+            <div class="modal-footer">
+                <button id="downloadPhoto" class="download-btn">
+                    <i class="fas fa-download"></i> Download Photo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="spinner">
+            <i class="fas fa-camera fa-spin"></i>
+        </div>
+    </div>
+
+    <script src="js/camera.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/slideshow.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
